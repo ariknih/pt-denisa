@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT. Denisa Media Utama | Professional Cleaning Service</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- COLOR PALETTE --- */
+        :root {
+            --primary-red: #e63946;
+            --hover-red: #d62828;
+            --bg-white: #ffffff;
+            --bg-soft: #fff1f2;
+            --text-dark: #1d3557;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* --- UTILITIES & OVERRIDES --- */
+        .text-primary { color: var(--primary-red) !important; }
+        .bg-primary { background-color: var(--primary-red) !important; }
+        .btn-primary {
+            background-color: var(--primary-red);
+            border-color: var(--primary-red);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: var(--hover-red);
+            border-color: var(--hover-red);
+            transform: translateY(-3px);
+        }
+        
+        /* --- NAVBAR --- */
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            transition: all 0.3s;
+        }
+        .navbar-brand { font-weight: 800; color: var(--text-dark) !important; }
+        .nav-link { color: var(--text-dark) !important; font-weight: 600; margin: 0 10px; }
+        .nav-link:hover { color: var(--primary-red) !important; }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            padding: 180px 0 100px;
+            background: linear-gradient(180deg, #ffffff 0%, var(--bg-soft) 100%);
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-blob {
+            position: absolute; top: -100px; right: -100px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(230,57,70,0.08) 0%, transparent 70%);
+            filter: blur(60px); z-index: 0;
+        }
+        .hero-img {
+            border-radius: 30px;
+            box-shadow: 20px 20px 0px var(--primary-red);
+            transition: 0.5s;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* --- ABOUT & VISI MISI --- */
+        .vm-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            height: 100%;
+            border-top: 4px solid var(--primary-red);
+            transition: 0.3s;
+        }
+        .vm-box:hover { transform: translateY(-5px); }
+        .vm-icon {
+            width: 50px; height: 50px;
+            background: var(--bg-soft);
+            color: var(--primary-red);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; margin-bottom: 20px;
+        }
+
+        /* --- VALUES SECTION --- */
+        .value-item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #eee;
+            transition: 0.3s;
+            height: 100%;
+        }
+        .value-item:hover {
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.05);
+        }
+
+        /* --- LEGALITAS LIST --- */
+        .legal-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .legal-list li:last-child { border-bottom: none; }
+        .legal-label { font-weight: 600; color: #666; width: 140px; }
+        .legal-value { font-weight: 700; color: var(--text-dark); flex: 1; text-align: right; }
+
+        /* --- ISO CARD --- */
+        .iso-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid rgba(230, 57, 70, 0.1);
+            box-shadow: 0 20px 50px rgba(230, 57, 70, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .iso-bg-decoration {
+            position: absolute; top: -50px; right: -50px;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(230,57,70,0.05) 0%, transparent 70%);
+            border-radius: 50%; z-index: 0;
+        }
+
+        /* --- TEAM SECTION --- */
+        .team-card {
+            text-align: center;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: 0.3s; height: 100%;
+        }
+        .team-card:hover { transform: translateY(-10px); border-bottom: 3px solid var(--primary-red); }
+        .team-img {
+            width: 120px; height: 120px;
+            border-radius: 50%; object-fit: cover;
+            border: 4px solid var(--bg-soft); margin-bottom: 20px;
+        }
+        .team-role {
+            color: var(--primary-red); font-weight: 600;
+            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* --- SERVICES CARD --- */
+        .service-card {
+            background: white; border-radius: 20px; padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: 0.4s; height: 100%;
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--primary-red); }
+        .icon-box-service {
+            width: 60px; height: 60px; border-radius: 50%;
+            background: var(--bg-soft); color: var(--primary-red);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin: 0 auto 20px;
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testi-card {
+            background: white; border-radius: 20px; padding: 30px;
+            text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            margin: 20px; border-top: 5px solid var(--primary-red);
+        }
+
+        /* --- MARQUEE --- */
+        .marquee-container {
+            overflow: hidden; white-space: nowrap; padding: 30px 0;
+            background: #fff; border-top: 1px solid #f0f0f0;
+        }
+        .marquee-content { display: inline-block; animation: scroll 25s linear infinite; }
+        .client-pill {
+            display: inline-block; padding: 10px 30px; margin: 0 10px;
+            background: #f8f9fa; border-radius: 50px; font-weight: 700; color: #6c757d; font-size: 0.9rem;
+        }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- FOOTER --- */
+        footer { background: #111; color: #bbb; padding-top: 70px; }
+        footer a { color: #bbb; text-decoration: none; transition: 0.3s; }
+        footer a:hover { color: var(--primary-red); padding-left: 5px; }
+
+        /* --- RESPONSIVE FIXES (HP MODE) --- */
+        @media (max-width: 768px) {
+            .navbar { padding: 10px 0; }
+            .navbar-brand { font-size: 1.2rem; }
+            .hero-section { padding: 100px 0 60px; text-align: center; }
+            .hero-section h1 { font-size: 2.5rem; line-height: 1.2; }
+            .hero-img { margin-top: 40px; width: 85% !important; margin-left: auto; margin-right: auto; display: block; transform: none !important; }
+            .legal-list li { flex-direction: column; text-align: left; }
+            .legal-value { text-align: left; margin-top: 5px; }
+            .d-flex.gap-3 { flex-direction: column; }
+            .btn { width: 100%; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span style="color: var(--text-dark)">PT. DENISA </span><span class="text-primary">MEDIA UTAMA</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="fas fa-bars text-dark"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center text-center mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#values">Nilai</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#legalitas">Legalitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Layanan</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0 w-100 w-lg-auto">
+                        <a href="#contact" class="btn btn-primary w-100 w-lg-auto">Hubungi Kami</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="hero-blob"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 order-1 order-lg-1" data-aos="fade-right">
+                    <span class="badge bg-light text-primary border border-danger rounded-pill px-3 py-2 mb-3">Since 2014</span>
+                    <h1 class="display-4 fw-bold mb-3">
+                        Partner Kebersihan <br>
+                        <span class="text-primary">Profesional & Modern</span>
+                    </h1>
+                    <p class="lead text-secondary mb-4">
+                        Kami hadir membantu perusahaan, rumah sakit, dan institusi menciptakan lingkungan bersih, nyaman, dan higienis dengan standar pelayanan terbaik.
+                    </p>
+                    <div class="d-flex gap-2 justify-content-center justify-content-lg-start">
+                        <a href="#about" class="btn btn-primary rounded-pill px-4">Tentang Kami</a>
+                        <a href="https://wa.me/6281221427297" target="_blank" class="btn btn-outline-dark rounded-pill px-4 fw-bold">Chat WhatsApp</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 order-2 order-lg-2 mt-4 mt-lg-0 text-center" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1581578731117-104f2a8d2305?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Professional Cleaner" class="img-fluid hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                    <h5 class="text-primary fw-bold">TENTANG PERUSAHAAN</h5>
+                    <h2 class="fw-bold mb-4">Siapa Kami?</h2>
+                    <p class="text-muted lead">
+                        PT. Denisa Media Utama adalah perusahaan yang bergerak di bidang outsourcing sumber daya manusia (SDM) sejak tahun 2014, khususnya dalam penyediaan dan pengelolaan tenaga Cleaning Service profesional. Kami berupaya menjadi mitra terpercaya dalam mendukung kebutuhan operasional klien.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-5" data-aos="fade-right">
+                    <div class="vm-box">
+                        <div class="vm-icon"><i class="fas fa-eye"></i></div>
+                        <h4 class="fw-bold mb-3">Visi Perusahaan</h4>
+                        <p class="text-muted">
+                            Menjadi perusahaan outsourcing SDM terdepan yang memberikan solusi kebersihan dan kenyamanan lingkungan kerja dengan standar profesional.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-7" data-aos="fade-left">
+                    <div class="vm-box">
+                        <div class="vm-icon"><i class="fas fa-bullseye"></i></div>
+                        <h4 class="fw-bold mb-3">Misi Perusahaan</h4>
+                        <ul class="list-unstyled text-muted">
+                            <li class="mb-3 d-flex"><i class="fas fa-check-circle text-primary mt-1 me-3"></i> Menyediakan tenaga kerja cleaning service yang kompeten, terlatih, dan berintegritas.</li>
+                            <li class="mb-3 d-flex"><i class="fas fa-check-circle text-primary mt-1 me-3"></i> Memberikan layanan yang konsisten, tepat waktu, dan sesuai kebutuhan klien.</li>
+                            <li class="mb-3 d-flex"><i class="fas fa-check-circle text-primary mt-1 me-3"></i> Menciptakan lingkungan kerja yang bersih, sehat, dan mendukung produktivitas.</li>
+                            <li class="d-flex"><i class="fas fa-check-circle text-primary mt-1 me-3"></i> Mengutamakan kepuasan pelanggan melalui pelayanan yang ramah, efektif, dan efisien.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="values" class="py-5 bg-soft">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold">Nilai-Nilai Perusahaan</h2>
+                <p class="text-muted">Prinsip utama dalam setiap layanan kami</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="value-item">
+                        <h5 class="fw-bold text-primary mb-2">01. Profesionalisme</h5>
+                        <p class="small text-muted mb-0">Menjaga standar kerja tinggi dengan disiplin, tanggung jawab, dan keahlian.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="value-item">
+                        <h5 class="fw-bold text-primary mb-2">02. Integritas</h5>
+                        <p class="small text-muted mb-0">Menjalankan layanan dengan jujur, transparan, dan dapat dipercaya oleh klien.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="value-item">
+                        <h5 class="fw-bold text-primary mb-2">03. Kerja Sama</h5>
+                        <p class="small text-muted mb-0">Membangun hubungan harmonis dengan klien maupun antar tim untuk hasil optimal.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="value-item">
+                        <h5 class="fw-bold text-primary mb-2">04. Peduli Lingkungan</h5>
+                        <p class="small text-muted mb-0">Menggunakan bahan ramah lingkungan dan praktik kerja berkelanjutan (sustainability).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="legalitas" class="py-5">
+        <div class="container">
+            <div class="row align-items-start">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <span class="text-primary fw-bold ls-1">LEGALITAS & SERTIFIKASI</span>
+                    <h2 class="display-6 fw-bold mb-4">Badan Hukum Resmi & Terpercaya</h2>
+                    <p class="text-muted mb-4">Kami beroperasi di bawah payung hukum yang jelas dan lengkap.</p>
+                    
+                    <ul class="legal-list list-unstyled">
+                        <li><span class="legal-label">Akta Pendirian</span> <span class="legal-value">No. 23 (28 Maret 2014) - Lety Latifah S., S.H</span></li>
+                        <li><span class="legal-label">Akta Perubahan</span> <span class="legal-value">No. 23 (14 Agt 2024) - Ana Wismayanti, S.H</span></li>
+                        <li><span class="legal-label">SK Kemenhumham</span> <span class="legal-value">AHU-0050685.AH.01.02.TAHUN 2024</span></li>
+                        <li><span class="legal-label">NIB</span> <span class="legal-value">9120313152465</span></li>
+                        <li><span class="legal-label">NPWP</span> <span class="legal-value">31.496.605.2-429.000</span></li>
+                        <li><span class="legal-label">Domisili</span> <span class="legal-value">503/0022/DP/KEL/MIH/XI/2019</span></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-6" data-aos="zoom-in">
+                    <div class="iso-card bg-light">
+                        <div class="iso-bg-decoration"></div>
+                        <div class="text-center p-3 position-relative" style="z-index: 1;">
+                            <div class="display-1 text-primary mb-2"><i class="fas fa-certificate"></i></div>
+                            <h4 class="fw-bold mb-1">ISO 9001:2015</h4>
+                            <span class="text-muted small d-block mb-3">Quality Management System</span>
+                            
+                            <div class="bg-white p-3 rounded-3 shadow-sm text-start d-inline-block w-100">
+                                <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                                    <small class="text-muted">Cert No:</small>
+                                    <strong class="text-dark">DMU-2506284</strong>
+                                </div>
+                                <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                                    <small class="text-muted">Issuer:</small>
+                                    <strong class="text-dark">SIGMA CERTIFICATION</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-muted">Valid Until:</small>
+                                    <strong class="text-danger">30 Juni 2028</strong>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 d-grid gap-2">
+                                <a href="assets/sertifikat.pdf" download="Sertifikat_ISO_PT_Denisa.pdf" class="btn btn-primary rounded-pill">
+                                    <i class="fas fa-download me-2"></i>Unduh Sertifikat ISO
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-5 bg-soft">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold">Produk & Layanan</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card text-center">
+                        <div class="icon-box-service"><i class="fas fa-users"></i></div>
+                        <h5 class="fw-bold">Manpower Supply</h5>
+                        <p class="small text-muted">Cleaning service untuk kantor, RS, Mall, Sekolah, Pabrik & Gedung Pemerintahan.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card text-center">
+                        <div class="icon-box-service"><i class="fas fa-broom"></i></div>
+                        <h5 class="fw-bold">General Cleaning</h5>
+                        <p class="small text-muted">Pembersihan kaca high-rise, karpet, sofa, gudang, dan pasca renovasi.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card text-center">
+                        <div class="icon-box-service"><i class="fas fa-pump-medical"></i></div>
+                        <h5 class="fw-bold">Sanitasi & Disinfeksi</h5>
+                        <p class="small text-muted">Fogging disinfektan dan sanitasi area kerja/umum untuk standar kesehatan.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card text-center">
+                        <div class="icon-box-service"><i class="fas fa-tools"></i></div>
+                        <h5 class="fw-bold">Alat & Bahan</h5>
+                        <p class="small text-muted">Supply mesin polisher, vacuum, chemical eco-friendly & APD Safety.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="text-primary fw-bold">MANAJEMEN</span>
+                <h2 class="fw-bold">Our Team</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-card">
+                        <img src="https://ui-avatars.com/api/?name=Deden+Hermawan&background=e63946&color=fff&size=150" alt="CEO" class="team-img">
+                        <h5 class="fw-bold mb-1">Deden Hermawan, S.E</h5>
+                        <div class="team-role">Chief Executive Officer</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-card">
+                        <img src="https://ui-avatars.com/api/?name=Adlan+Yurid&background=1d3557&color=fff&size=150" alt="COO" class="team-img">
+                        <h5 class="fw-bold mb-1">Adlan Yurid, S.E</h5>
+                        <div class="team-role">Chief Operating Officer</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-card">
+                        <img src="https://ui-avatars.com/api/?name=Jaka+Dinata&background=d62828&color=fff&size=150" alt="Manager" class="team-img">
+                        <h5 class="fw-bold mb-1">Jaka Dinata, S.T</h5>
+                        <div class="team-role">Business Dev. Manager</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="team-card">
+                        <img src="https://ui-avatars.com/api/?name=Rachma+W&background=e63946&color=fff&size=150" alt="PR" class="team-img">
+                        <h5 class="fw-bold mb-1">Rachma Wulandari</h5>
+                        <div class="team-role">PR / Marketing Strategist</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="clients" class="bg-white border-top">
+        <div class="container pt-4 pb-2 text-center">
+            <p class="fw-bold text-muted small letter-spacing-2">DIPERCAYA OLEH</p>
+        </div>
+        <div class="marquee-container pt-0 border-0">
+            <div class="marquee-content">
+                <span class="client-pill">RSUD KOTA BOGOR</span>
+                <span class="client-pill">INSTITUT NASIONAL BANDUNG</span>
+                <span class="client-pill">BORMA TOSERBA</span>
+                <span class="client-pill">APARTEMENT GATEWAY</span>
+                <span class="client-pill">RSUD KAB. BANDUNG</span>
+                <span class="client-pill">RSUD KAB. BANDUNG BARAT</span>
+                <span class="client-pill">UNIV. MUHAMMADIYAH BANDUNG</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-soft">
+        <div class="container">
+            <div class="text-center mb-4" data-aos="fade-up">
+                <h2 class="fw-bold">Client Testimonials</h2>
+            </div>
+            <div id="testiCarousel" class="carousel slide" data-bs-ride="carousel" data-aos="fade-up">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testi-card">
+                                    <div class="text-warning mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    <p class="fst-italic">"Sejak menggunakan layanan cleaning service dari PT. Denisa Media Utama, lingkungan rumah sakit kami menjadi jauh lebih bersih dan higienis. Timnya sigap, ramah, dan sangat profesional."</p>
+                                    <h6 class="fw-bold mt-3">Kabag. Umum</h6>
+                                    <small class="text-muted">RSUD Kota Bogor</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testi-card">
+                                    <div class="text-warning mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    <p class="fst-italic">"Kami bangga bermitra dengan PT. Denisa Media Utama. Area kampus selalu bersih dan terawat, sehingga menciptakan suasana belajar yang kondusif."</p>
+                                    <h6 class="fw-bold mt-3">Wakil Rektor</h6>
+                                    <small class="text-muted">Institut Nasional Bandung</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testi-card">
+                                    <div class="text-warning mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    <p class="fst-italic">"Kebersihan area perkantoran dan apartemen kami kini terjaga dengan sangat baik. Kami puas dengan kinerja tenaga kerja yang disiplin."</p>
+                                    <h6 class="fw-bold mt-3">Building Manager</h6>
+                                    <small class="text-muted">Apartement Gateway</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#testiCarousel" data-bs-slide="prev">
+                    <span class="fas fa-chevron-left text-dark" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testiCarousel" data-bs-slide="next">
+                    <span class="fas fa-chevron-right text-dark" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container pb-5">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="text-white mb-3">PT. DENISA MEDIA UTAMA</h5>
+                    <p class="small text-white-50">NIB: 9120313152465 <br> AHU-0050685.AH.01.02.TAHUN 2024</p>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="text-white mb-3">Contact Us</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="https://wa.me/6281221427297" target="_blank"><i class="fab fa-whatsapp me-2 text-success"></i>+62 812-2142-7297</a></li>
+                        <li><a href="mailto:denisamediautamaofficial@gmail.com"><i class="fas fa-envelope me-2 text-light"></i>Email Kami</a></li>
+                        <li><a href="http://www.denisapt.com" target="_blank"><i class="fas fa-globe me-2 text-primary"></i>www.denisapt.com</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="text-white mb-3">Lokasi</h5>
+                    <a href="https://www.google.com/maps/search/Kota+Bandung" target="_blank" class="text-white-50 text-decoration-none">
+                        <i class="fas fa-map-marker-alt me-2 text-danger"></i>Bandung, Indonesia
+                    </a>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center small text-white-50">
+                &copy; 2025 PT. Denisa Media Utama.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+    </script>
+</body>
+</html>
